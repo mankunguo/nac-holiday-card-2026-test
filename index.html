@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f56a84">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="NAC Holiday Card 2026">
+    <title>NAC Holiday card 2026 test</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #f56a84;
+      }
+      main {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        background: #f56a84;
+        touch-action: none;
+      }
+      video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <video
+        id="card"
+        src="holiday-card-2026.mp4"
+        poster="poster.jpg"
+        autoplay
+        loop
+        muted
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablepictureinpicture
+        disableremoteplayback
+        controlslist="nodownload noplaybackrate nofullscreen"
+        aria-label="NAC Holiday Card 2026 animation"
+      ></video>
+    </main>
+    <script>
+      const card = document.getElementById('card');
+      card.muted = true;
+
+      function resume() {
+        if (document.visibilityState === 'hidden') return;
+        const attempt = card.play();
+        if (attempt && typeof attempt.catch === 'function') {
+          attempt.catch(() => {});
+        }
+      }
+
+      card.addEventListener('loadeddata', resume);
+      window.addEventListener('pageshow', resume);
+      document.addEventListener('visibilitychange', resume);
+      resume();
+    </script>
+  </body>
+</html>
